@@ -1,0 +1,33 @@
+---
+title: 'Compliance Copilot'
+publishedAt: '2026-09-01'
+summary: 'Policy-grounded Q&A agent over a corpus of compliance PDFs — lexical retrieval, constrained generation, and an explicit refusal path when the documents do not answer the question.'
+type: 'project'
+dateRange: '2026'
+stack: 'Python · FastAPI · PostgreSQL · Next.js · Gemini'
+---
+
+# ⚖️ Compliance Copilot
+
+**Compliance Copilot** answers plain-English questions over a corpus of policy documents with cited answers — or an explicit refusal when the documents don't support an answer, instead of filling the gap from outside knowledge.
+
+---
+
+## 🔍 Overview
+
+### Architecture
+
+```
+Ingestion → Storage → Retrieval → Generation → Review
+```
+
+- **Ingestion:** parses PDF header metadata and splits clauses into chunks — 26 policy documents become 983 chunks, including superseded versions and entity-specific variants.
+- **Storage:** Postgres with a `tsvector` column and GIN index.
+- **Retrieval:** full-text lexical search with `ts_rank_cd`, chosen deliberately over vector search for this domain.
+- **Generation:** pluggable LLM backends (local and Gemini 2.5 Flash), with tool calls for deadline calculation and flagging answers for human review.
+- **Review & Eval:** per-answer approve/reject with prompt, token, and cost logging; evaluated against a hand-written question set for refusal accuracy and retrieval hit rate.
+
+### Key Features
+- **Refuses rather than hallucinates:** the system holds back an answer when the corpus doesn't support one.
+- **Grounded citations:** every answer traces back to specific clauses in specific documents.
+- **Human-in-the-loop review:** every answer logs its cost and can be flagged for manual review.

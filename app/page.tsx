@@ -53,6 +53,17 @@ const selectedWork = [
     stack: ['Go', 'PostgreSQL', 'WebSockets', 'S3', 'Razorpay'],
     github: 'https://github.com/knight099/influenzer',
   },
+  {
+    slug: 'compliance-copilot',
+    icon: '⚖️',
+    name: 'Compliance Copilot',
+    tagline: 'Policy-grounded Q&A agent',
+    summary:
+      'Lexical-retrieval agent over a corpus of compliance PDFs that cites its sources and explicitly refuses when the documents don\u2019t support an answer.',
+    pipeline: ['Ingestion', 'Storage', 'Retrieval', 'Generation', 'Review'],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'Gemini'],
+    github: 'https://github.com/knight099/compliance-copilot',
+  },
 ]
 
 const otherExperiments = [
